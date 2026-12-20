@@ -20,11 +20,16 @@ db = client[os.getenv("DATABASE_NAME") or "db_laundry"]
 # ID dokumen berupa bilangan agar jalur /update/1 sama dengan versi MySQL.
 RESOURCES = {
     "users": {
-        "id": "id_user",
-        "fields": {"nama_karyawan": "str:100", "username": "str:50", "role": "str:255"},
-        "required": ("nama_karyawan", "username", "role"),
-        "unique": ("username",),
+    "id": "id_user",
+    "fields": {
+        "nama_karyawan": "str:100",
+        "username": "str:50",
+        "password": "str:255",
+        "role": "str:255"
     },
+    "required": ("nama_karyawan", "username", "password", "role"),
+    "unique": ("username",),
+},
     "pelanggan": {
         "id": "id_pelanggan",
         "fields": {"nama_pelanggan": "str:100", "no_hp": "str:15", "alamat": "str"},
@@ -165,15 +170,22 @@ def next_id(resource):
 
 def serialize(resource, doc):
     if resource == "users":
-        result = {key: doc[key] for key in ("_id", *RESOURCES[resource]["fields"]) if key in doc}
+        result = {
+            key: doc[key]
+            for key in ("_id", *RESOURCES[resource]["fields"])
+            if key in doc and key != "password"
+        }
     else:
         result = dict(doc)
+
     result[RESOURCES[resource]["id"]] = result.pop("_id")
+
     for field, value in result.items():
         if isinstance(value, Decimal128):
             result[field] = str(value.to_decimal())
         elif isinstance(value, datetime):
             result[field] = value.isoformat()
+
     return result
 
 
