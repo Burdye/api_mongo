@@ -1,0 +1,442 @@
+{
+  "info": {
+    "name": "API Laundry MongoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5001"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/check"
+      }
+    },
+    {
+      "name": "POST /create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_pelanggan\": \"Andi\",\n  \"no_hp\": \"081234567890\",\n  \"alamat\": \"Makassar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/read"
+      }
+    },
+    {
+      "name": "PUT /update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_pelanggan\": \"Andi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/delete/1"
+      }
+    },
+    {
+      "name": "POST /layanan/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/layanan/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_layanan\": \"Cuci Setrika\",\n  \"satuan\": \"kg\",\n  \"harga\": 8000,\n  \"estimasi_jam\": 24\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /layanan/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/layanan/read"
+      }
+    },
+    {
+      "name": "PUT /layanan/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/layanan/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_layanan\": \"Cuci Setrika\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /layanan/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/layanan/delete/1"
+      }
+    },
+    {
+      "name": "POST /transaksi/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/transaksi/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_nota\": \"NT-001\",\n  \"id_pelanggan\": 1,\n  \"id_user\": 1,\n  \"tgl_masuk\": \"2026-12-20 10:00:00\",\n  \"tgl_estimasi_selesai\": \"2026-12-21 10:00:00\",\n  \"total_biaya\": 16000,\n  \"status_cucian\": \"diproses\",\n  \"status_pembayaran\": \"belum_bayar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /transaksi/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/transaksi/read"
+      }
+    },
+    {
+      "name": "PUT /transaksi/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/transaksi/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kode_nota\": \"NT-001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /transaksi/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/transaksi/delete/1"
+      }
+    },
+    {
+      "name": "POST /detail_transaksi/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/detail_transaksi/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1,\n  \"id_layanan\": 1,\n  \"kuantitas\": 2,\n  \"subtotal\": 16000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /detail_transaksi/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/detail_transaksi/read"
+      }
+    },
+    {
+      "name": "PUT /detail_transaksi/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/detail_transaksi/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /detail_transaksi/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/detail_transaksi/delete/1"
+      }
+    },
+    {
+      "name": "POST /pembayaran/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/pembayaran/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1,\n  \"metode\": \"tunai\",\n  \"nominal_bayar\": 16000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /pembayaran/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/pembayaran/read"
+      }
+    },
+    {
+      "name": "PUT /pembayaran/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/pembayaran/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /pembayaran/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/pembayaran/delete/1"
+      }
+    },
+    {
+      "name": "POST /aturan_denda/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/aturan_denda/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"denda_per_hari\": 2000,\n  \"masa_tenggang_hari\": 1,\n  \"aktif\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /aturan_denda/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/aturan_denda/read"
+      }
+    },
+    {
+      "name": "PUT /aturan_denda/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/aturan_denda/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"denda_per_hari\": 2000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /aturan_denda/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/aturan_denda/delete/1"
+      }
+    },
+    {
+      "name": "POST /denda_transaksi/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/denda_transaksi/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1,\n  \"jumlah_hari_terlambat\": 2,\n  \"nominal_denda\": 4000\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /denda_transaksi/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/denda_transaksi/read"
+      }
+    },
+    {
+      "name": "PUT /denda_transaksi/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/denda_transaksi/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_transaksi\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /denda_transaksi/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/denda_transaksi/delete/1"
+      }
+    }
+  ]
+}
