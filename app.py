@@ -19,6 +19,12 @@ db = client[os.getenv("DATABASE_NAME") or "db_laundry"]
 
 # ID dokumen berupa bilangan agar jalur /update/1 sama dengan versi MySQL.
 RESOURCES = {
+    "users": {
+        "id": "id_user",
+        "fields": {"nama_karyawan": "str:100", "username": "str:50", "role": "str:255"},
+        "required": ("nama_karyawan", "username", "role"),
+        "unique": ("username",),
+    },
     "pelanggan": {
         "id": "id_pelanggan",
         "fields": {"nama_pelanggan": "str:100", "no_hp": "str:15", "alamat": "str"},
@@ -141,10 +147,15 @@ def check_references(config, data):
 
 def ensure_unique_indexes(resource, config):
     for field in config.get("unique", ()):
-        db[resource].create_index([(field, ASCENDING)], unique=True)
+        options = {"partialFilterExpression": {field: {"$type": "string"}}} if resource == "users" else {}
+        db[resource].create_index([(field, ASCENDING)], unique=True, **options)
 
 
 def next_id(resource):
+    if db["_counters"].find_one({"_id": resource}) is None:
+        last = db[resource].find_one(sort=[("_id", DESCENDING)], projection={"_id": 1})
+        if last and isinstance(last["_id"], int):
+            db["_counters"].update_one({"_id": resource}, {"$max": {"seq": last["_id"]}}, upsert=True)
     counter = db["_counters"].find_one_and_update(
         {"_id": resource}, {"$inc": {"seq": 1}}, upsert=True,
         return_document=ReturnDocument.AFTER,
@@ -153,7 +164,10 @@ def next_id(resource):
 
 
 def serialize(resource, doc):
-    result = dict(doc)
+    if resource == "users":
+        result = {key: doc[key] for key in ("_id", *RESOURCES[resource]["fields"]) if key in doc}
+    else:
+        result = dict(doc)
     result[RESOURCES[resource]["id"]] = result.pop("_id")
     for field, value in result.items():
         if isinstance(value, Decimal128):

@@ -69,6 +69,18 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(row["masa_tenggang_hari"], 0)
         self.assertTrue(row["aktif"])
 
+    def test_users_with_existing_document(self):
+        self.db.users.update_one({"_id": 1}, {"$set": {"username": "admin", "role": "admin", "password": "existing"}})
+        payload = {"nama_karyawan": "Andi", "username": "andi", "role": "kasir"}
+        response = self.client.post("/users/create", json=payload)
+        self.assertEqual(response.status_code, 201, response.json)
+        self.assertEqual(response.json["id"], 2)
+        self.assertEqual(self.client.post("/users/create", json=payload).status_code, 409)
+        rows = self.client.get("/users/read").json
+        self.assertTrue(all("password" not in row for row in rows))
+        self.assertEqual(self.client.put("/users/update/2", json={"role": "admin"}).status_code, 200)
+        self.assertEqual(self.client.delete("/users/delete/2").status_code, 200)
+
 
 if __name__ == "__main__":
     unittest.main()

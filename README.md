@@ -1,6 +1,6 @@
 # API Laundry MongoDB
 
-Versi Flask + PyMongo dengan jalur dan format JSON yang mengikuti API MySQL. Tersedia CRUD untuk pelanggan, layanan, transaksi, detail transaksi, pembayaran, aturan denda, dan denda transaksi, serta `GET /check`.
+Versi Flask + PyMongo dengan jalur dan format JSON yang mengikuti API MySQL. Tersedia CRUD untuk users, pelanggan, layanan, transaksi, detail transaksi, pembayaran, aturan denda, dan denda transaksi, serta `GET /check`.
 
 ## Menjalankan di Mac
 
@@ -40,7 +40,7 @@ Impor `api_mongo.postman_collection.json` ke Postman atau Bruno. Alternatifnya, 
 
 Untuk koleksi lain gunakan `/<nama_koleksi>/create`, `/<nama_koleksi>/read`, `/<nama_koleksi>/update/1`, dan `/<nama_koleksi>/delete/1`.
 
-Nama koleksi yang tersedia adalah `pelanggan`, `layanan`, `transaksi`, `detail_transaksi`, `pembayaran`, `aturan_denda`, dan `denda_transaksi`. ID angka dibuat otomatis dan ditampilkan sebagai `id_pelanggan`, `id_layanan`, dan seterusnya.
+Nama koleksi yang tersedia adalah `users`, `pelanggan`, `layanan`, `transaksi`, `detail_transaksi`, `pembayaran`, `aturan_denda`, dan `denda_transaksi`. ID angka dibuat otomatis dan ditampilkan sebagai `id_pelanggan`, `id_layanan`, dan seterusnya.
 
 Contoh POST `/create` dengan body JSON
 
@@ -63,12 +63,17 @@ Contoh POST `/layanan/create`
 }
 ```
 
-Untuk transaksi, `id_pelanggan` dan `id_user` harus merujuk dokumen yang sudah ada. Koleksi `users` tidak memiliki endpoint. Untuk data contoh, buat dokumen melalui `mongosh` pada database yang dipilih
+Untuk transaksi, `id_pelanggan` dan `id_user` harus merujuk dokumen yang sudah ada. Buat karyawan melalui `POST /users/create` dengan body JSON
 
-```javascript
-use db_laundry
-db.users.insertOne({ _id: 1, nama_karyawan: "Admin", role: "admin" })
+```json
+{
+  "nama_karyawan": "Andi",
+  "username": "andi",
+  "role": "kasir"
+}
 ```
+
+Endpoint karyawan lain adalah `GET /users/read`, `PUT /users/update/1`, dan `DELETE /users/delete/1`. API ini mengelola data karyawan. Fitur login dan password belum tersedia.
 
 Gunakan ID aktual ketika membuat detail, pembayaran, atau denda. API memeriksa referensi dan menolak penghapusan dokumen yang masih dirujuk. Pemeriksaan ini dilakukan oleh aplikasi dan tidak menjamin konsistensi jika beberapa operasi berjalan bersamaan atau data diubah langsung di MongoDB. Total dan denda dikirim oleh klien. Nilai desimal dikembalikan sebagai string.
 

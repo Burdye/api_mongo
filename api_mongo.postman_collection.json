@@ -19,6 +19,66 @@
       }
     },
     {
+      "name": "POST /users/create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/create",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_karyawan\": \"Andi\",\n  \"username\": \"andi\",\n  \"role\": \"kasir\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /users/read",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/users/read"
+      }
+    },
+    {
+      "name": "PUT /users/update/1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/users/update/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nama_karyawan\": \"Andi Saputra\",\n  \"role\": \"kasir\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DELETE /users/delete/1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/users/delete/1"
+      }
+    },
+    {
       "name": "POST /create",
       "request": {
         "method": "POST",
